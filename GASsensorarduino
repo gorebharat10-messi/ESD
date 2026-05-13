@@ -1,0 +1,22 @@
+int gasSensor = A0;
+int buzzer = 5;
+int value;
+void setup() {
+  pinMode(buzzer, OUTPUT);
+  Serial.begin(9600);
+}
+void loop() {
+  value = analogRead(gasSensor);
+  Serial.print("Gas Value: ");
+  Serial.println(value);
+  if (value > 400) {   // Adjust threshold as needed
+    digitalWrite(buzzer, HIGH);  // Buzzer ON
+    delay(500);
+    Serial.println("Gas Detected!");
+  } else {
+    digitalWrite(buzzer, LOW);
+      delay(500);   
+  }
+
+  delay(500);
+}
